@@ -68,5 +68,13 @@ document.querySelectorAll('.toggle').forEach(btn=>{
   });
 });
 </script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error(error));
+  });
+}
+</script>
 </body>
 </html>
